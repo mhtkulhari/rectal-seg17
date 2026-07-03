@@ -1,0 +1,676 @@
+Run started: 2026-05-10 20:43:14
+Run log: /home/mht/DL PROJECT/New/results/run_log.txt
+Results folder: /home/mht/DL PROJECT/New/results
+Device: cuda
+GPU : NVIDIA RTX PRO 4500 Blackwell
+VRAM: 33.7 GB
+DataLoader workers: NCT=4, train=4, val=2, prefetch=2, smooth_load=False
+Raw: 165 patients | Columns: ['bcr_patient_barcode', 'primary_site (172)', 'gender', 'ajcc_tumor_pathologic_pt', 'ajcc_nodes_pathologic_pn', 'ajcc_metastasis_pathologic_pm', 'ajcc_pathologic_tumor_stage', 'vital_status', 'age_at_initial_pathologic_diagnosis', 'tissue_source_site']
+
+Excluded 8 patients:
+  TCGA-AH-6544  → Stage unmappable: '[Not Available]'
+  TCGA-AH-6547  → Stage unmappable: '[Not Available]'
+  TCGA-AH-6549  → Stage unmappable: '[Not Available]'
+  TCGA-AH-6644  → Stage unmappable: '[Not Available]'
+  TCGA-CL-4957  → Stage unmappable: '[Discrepancy]'
+  TCGA-EI-6510  → Stage unmappable: '[Discrepancy]'
+  TCGA-EI-7004  → Stage unmappable: '[Discrepancy]'
+  TCGA-G5-6233  → Stage unmappable: '[Discrepancy]'
+
+After label filtering: 157 patients
+
+── T-stage label distribution (binary) ─────────────────────────
+  0 — Early invasion   (T1 + T2): 39 patients
+  1 — Advanced invasion (T3 + T4): 118 patients
+
+  Imbalance     : 39 Early vs 118 Advanced
+  BCE weights   : Early=2.0128, Advanced=0.6653
+
+── AJCC Stage label distribution (4-class) ──────────────────────
+  0 — Stage I: 33 patients
+  1 — Stage II: 49 patients
+  2 — Stage III: 50 patients
+  3 — Stage IV: 25 patients
+
+  CE class weights (inv-freq, normalised): [np.float64(1.0949), np.float64(0.7371), np.float64(0.7227), np.float64(1.4453)]
+  → CrossEntropyLoss(weight=torch.tensor([np.float64(1.0949), np.float64(0.7371), np.float64(0.7227), np.float64(1.4453)]))
+
+Patch index: 141 unique patients | 141 slide directories
+
+[INFO] 16 patients have no patch folder — dropping:
+  TCGA-AG-3591
+  TCGA-AG-3592
+  TCGA-AG-3725
+  TCGA-AG-3731
+  TCGA-AG-3732
+  TCGA-AG-3742
+  TCGA-AG-3891
+  TCGA-AG-4009
+  TCGA-CI-6619
+  TCGA-CI-6620
+  TCGA-CI-6621
+  TCGA-CI-6623
+  TCGA-CI-6624
+  TCGA-DY-A1H8
+  TCGA-EF-5831
+  TCGA-F5-6814
+
+Cross-match: 157 → 141 patients (16 dropped for missing patch folder)
+
+Final cohort: 141 patients
+
+── Final T-stage distribution ───────────────────────────────────
+  0 — Early invasion   (T1 + T2): 32 patients
+  1 — Advanced invasion (T3 + T4): 109 patients
+
+  Final BCE weights : Early=2.2031, Advanced=0.6468
+
+── Final Stage distribution ─────────────────────────────────────
+  0 — Stage I: 27 patients
+  1 — Stage II: 45 patients
+  2 — Stage III: 47 patients
+  3 — Stage IV: 22 patients
+
+  Final CE weights : [np.float64(1.1759), np.float64(0.7055), np.float64(0.6755), np.float64(1.4431)]
+  → torch.tensor([np.float64(1.1759), np.float64(0.7055), np.float64(0.6755), np.float64(1.4431)])
+
+Saved: /home/mht/DL PROJECT/New/results/clinical_clean.csv
+Both T_label and Stage_label present in df ✓
+
+Coord parse test: 'TCGA-AG-3896-01Z-00-DX1.53ea09cb-a2e9-49df-b633-23c83df27253_x9984_y4864_normalized.png'
+  → x=9984, y=4864  ✓
+
+Clinical data cell complete ✓
+  df shape : (141, 12)
+  Columns  : ['bcr_patient_barcode', 'primary_site (172)', 'gender', 'ajcc_tumor_pathologic_pt', 'ajcc_nodes_pathologic_pn', 'ajcc_metastasis_pathologic_pm', 'ajcc_pathologic_tumor_stage', 'vital_status', 'age_at_initial_pathologic_diagnosis', 'tissue_source_site', 'T_label', 'Stage_label']
+Skipping NCT pretraining because RUN_NCT_PRETRAIN=0.
+Patch inventory check...
+───────────────────────────────────────────────────────
+
+Patch counts summary:
+  Min    : 239
+  Max    : 8322
+  Median : 2170
+  Mean   : 2394
+
+All 141 patients have patches ✓
+
+Coord parse: all 20 sample patches parsed successfully ✓
+  Example: 'TCGA-AF-2687-01Z-00-DX1.bbcd88f6-11d5-4b57-9693-693124b2b7e7_x10240_y13312_normalized.png'
+  → grid (row=59, col=45)
+
+Patch index ready. No caching — patches read directly from disk.
+  PATCH_INDEX covers: 141 patients
+  Clinical cohort   : 141 patients
+
+── Smoke test ──────────────────────────────────────────────────
+TCGAREADDataset: 2 patients | augment=False | MAX_PATCHES=2000
+  T_label  dist : {1: 2}  (0=Early, 1=Advanced)
+  Stage    dist : {2: 1, 3: 1}  (0=I,1=II,2=III,3=IV)
+
+  Patient      : TCGA-AF-2687
+  patches      : torch.Size([940, 3, 224, 224])   dtype=torch.float32
+  coords       : torch.Size([940, 2])    dtype=torch.float32
+  T_label      : 1.0   dtype=torch.float32   ← float for BCEWithLogitsLoss ✓
+  Stage_label  : 2         dtype=torch.int64  ← long  for CrossEntropyLoss  ✓
+  Coord parse  : 940/940 valid ✓
+  Patch cap    : not triggered (940 patches)
+
+TCGAREADDataset + collate_bags defined ✓
+Ready for:
+  → Classification A: T-stage  binary  (BCEWithLogitsLoss, float label)
+  → Classification B: Stage    4-class (CrossEntropyLoss,  long  label)
+
+════════════════════════════════════════════════════════════════
+  GSMIL sanity check
+════════════════════════════════════════════════════════════════
+  NCT weights loaded | missing=2 unexpected=0
+
+  Encoder (ConvNeXt-Small):
+    Frozen    (stem+stage0+stage1+2): 33,982,560 params
+    Trainable (stage3):      15,472,128 params
+
+  Full GSMIL:
+    Total     : 74,594,022 params
+    Trainable : 40,611,462 params (54.4%)
+    Frozen    : 33,982,560 params
+
+  Head shapes:
+    head_T     : Linear(768, 1) → scalar BCE logit
+    head_stage : Linear(768, 4) → 4-class CE logits
+
+  Full param count:
+  Total     : 74,594,022
+  Trainable : 40,611,462
+  Frozen    : 33,982,560
+
+  Output shapes:
+    T       : shape=scalar  dtype=torch.float32  grad=True
+    Stage   : shape=(4,)  dtype=torch.float32  grad=True
+
+  Output dtype checks: ✓
+
+  Loss check (random weights — values not meaningful):
+    BCEWithLogitsLoss (T)     : 0.8218
+    CrossEntropyLoss  (Stage) : 1.8587
+
+  Gradient check (from T-head loss only):
+    head_T.weight               : norm=18.963551  ✓
+    slr_blocks[0].fcab_f.wQ     : norm=0.000027  ✓
+    msgat.branch1 (GATv2)       : norm=0.000628  ✓
+    proj_in.weight              : norm=10.975243  ✓
+    encoder.stages[2] (FROZEN)  : None  ✓ (frozen)
+    encoder.stages[3] (trainable): norm=0.291125  ✓
+    encoder.stages[1] (FROZEN)  : None  ✓ (frozen)
+    encoder.stages[0] (FROZEN)  : None  ✓ (frozen)
+    encoder.stem (FROZEN)       : None  ✓ (frozen)
+
+  Optimizer check:
+
+  Optimizer param groups:
+    stage3 : lr=1.50e-04
+    graph  : lr=3.00e-04
+    Total in optimizer: 40,609,926 params
+    Param groups: 4
+      group 0: lr=1.50e-04  wd=0.05  params=15,448,320
+      group 1: lr=1.50e-04  wd=0.0  params=22,272
+      group 2: lr=3.00e-04  wd=0.05  params=25,122,880
+      group 3: lr=3.00e-04  wd=0.0  params=16,454
+
+════════════════════════════════════════════════════════════════
+  GSMIL architecture OK — ready for training loop
+  Two independent classifications:
+    A) T-stage  binary  → BCEWithLogitsLoss, label dtype=float
+    B) Stage    4-class → CrossEntropyLoss,  label dtype=long
+════════════════════════════════════════════════════════════════
+
+── Cell 18 sanity check ────────────────────────────────────────
+  AMP enabled : True  dtype=torch.bfloat16
+  cudnn.benchmark=True
+  T-stage weighted BCE | Early=32 (w=2.203)  Advanced=109 (w=0.647)
+  Stage CrossEntropyLoss | counts=[20.0, 50.0, 51.0, 20.0] weights=[1.4326, 0.573, 0.5618, 1.4326]
+
+  T-stage metrics  : {'task': 'T', 'accuracy': 0.8214, 'auc': 1.0, 'f1': 0.8718, 'precision': 0.8947, 'recall': 0.85, 'confusion_matrix': [[6, 2], [3, 17]]}
+
+  Stage metrics    : {'task': 'Stage', 'accuracy': 0.7333, 'auc': 0.5, 'f1': 0.7208, 'precision': 0.7208, 'recall': 0.7208, 'per_class_f1': {'Stage I': 0.6667, 'Stage II': 0.75, 'Stage III': 0.8, 'Stage IV': 0.6667}, 'per_class_precision': {'Stage I': 0.6667, 'Stage II': 0.75, 'Stage III': 0.8, 'Stage IV': 0.6667}, 'per_class_recall': {'Stage I': 0.6667, 'Stage II': 0.75, 'Stage III': 0.8, 'Stage IV': 0.6667}, 'confusion_matrix': [[2, 1, 0, 0], [1, 3, 0, 0], [0, 0, 4, 1], [0, 0, 1, 2]]}
+
+Cell 18 defined ✓
+  train_one_epoch(model, loader, opt, loss_fn, task='T'|'Stage')
+  evaluate(model, loader, task='T'|'Stage')
+  compute_metrics(task, preds, targets, probs)
+  save_metrics / save_confusion_matrix / print_epoch_summary
+============================================================
+PRE-FLIGHT CHECK
+============================================================
+
+Building train/val datasets...
+TCGAREADDataset: 112 patients | augment=True | MAX_PATCHES=2000
+  T_label  dist : {0: 24, 1: 88}  (0=Early, 1=Advanced)
+  Stage    dist : {0: 21, 1: 36, 2: 37, 3: 18}  (0=I,1=II,2=III,3=IV)
+TCGAREADDataset: 29 patients | augment=False | MAX_PATCHES=2000
+  T_label  dist : {0: 8, 1: 21}  (0=Early, 1=Advanced)
+  Stage    dist : {0: 6, 1: 9, 2: 10, 3: 4}  (0=I,1=II,2=III,3=IV)
+   [✓] Train dataset non-empty
+   [✓] Val dataset non-empty
+   [✓] Train > Val size
+   Train: 112 patients | Val: 29 patients
+
+DataLoader + collate_bags...
+   [✓] Patches 4D
+   [✓] Patches float32
+   [✓] Coords 2D (N,2)
+   [✓] T_label dtype float
+   [✓] Stage_label dtype long
+   [✓] T_label binary
+   [✓] Stage_label 0-3
+   patches:torch.Size([940, 3, 224, 224])  coords:torch.Size([940, 2])  T=1.0  Stage=2  pid=TCGA-AF-2687
+
+Model forward pass on real batch...
+  NCT weights loaded | missing=2 unexpected=0
+
+  Encoder (ConvNeXt-Small):
+    Frozen    (stem+stage0+stage1+2): 33,982,560 params
+    Trainable (stage3):      15,472,128 params
+
+  Full GSMIL:
+    Total     : 74,594,022 params
+    Trainable : 40,611,462 params (54.4%)
+    Frozen    : 33,982,560 params
+
+  Head shapes:
+    head_T     : Linear(768, 1) → scalar BCE logit
+    head_stage : Linear(768, 4) → 4-class CE logits
+   [✓] Output has 'T' key
+   [✓] Output has 'Stage' key
+   [✓] T output is scalar (dim=0)
+   [✓] Stage output is (4,)
+   [✓] T output float32
+   [✓] Stage output float32
+   [✓] T output has grad
+   [✓] Stage output has grad
+   T:     shape=scalar  grad=True
+   Stage: shape=torch.Size([4])  grad=True
+
+Gradient flow check...
+   [✓] proj_in has grad
+   [✓] msgat has grad
+   [✓] slr_blocks[0] has grad
+   [✓] encoder.stages[3] has grad (trainable)
+   [✓] encoder.stem FROZEN (grad=None)
+   [✓] encoder.stages[0] FROZEN (grad=None)
+   [✓] encoder.stages[1] FROZEN (grad=None)
+   [✓] encoder.stages[2] FROZEN (grad=None)
+
+  Frozen grad check:
+    stem     : None ✓
+    stage[0] : None ✓
+    stage[1] : None ✓
+    stage[2] : None ✓
+
+Loss function check...
+  T-stage weighted BCE | Early=24 (w=2.333)  Advanced=88 (w=0.636)
+  Stage CrossEntropyLoss | counts=[21.0, 36.0, 37.0, 18.0] weights=[1.2057, 0.7033, 0.6843, 1.4067]
+   [✓] T loss is scalar
+   [✓] T loss not NaN
+   [✓] T loss > 0
+   T loss     : 0.3802  (w=0.636 for label=1)
+   [✓] Stage loss is scalar
+   [✓] Stage loss not NaN
+   [✓] Stage loss > 0
+   Stage loss : 1.1807
+
+Optimizer step check...
+
+  Optimizer param groups:
+    stage3 : lr=1.50e-04
+    graph  : lr=3.00e-04
+    Total in optimizer: 40,609,926 params
+   [✓] T optimizer step no error
+   [✓] Stage optimizer step no error
+   T-head step    ✓
+   Stage-head step ✓
+
+Label distributions (fold split):
+   T-stage   train: Early=24  Advanced=88
+   T-stage   val  : Early=8  Advanced=21
+   Stage     train: S1=21  S2=36  S3=37  S4=18
+   Stage     val  : S1=6  S2=9  S3=10  S4=4
+
+Patch count stats:
+   Min    : 239
+   Median : 2170
+   Max    : 8322
+   Feature memory at max (no cap) : ~26 MB
+   Feature memory at cap=2000 : ~6 MB
+   [✓] Max patches ≤ 2000 or cap active
+
+============================================================
+ALL CHECKS PASSED — safe to run training cell
+============================================================
+
+===== Fold 1/5: N0M0 held-out subset inference =====
+TCGAREADDataset: 14 patients | augment=False | MAX_PATCHES=2000
+  T_label  dist : {0: 3, 1: 11}  (0=Early, 1=Advanced)
+  Stage    dist : {0: 3, 1: 11}  (0=I,1=II,2=III,3=IV)
+  NCT weights loaded | missing=2 unexpected=0
+
+  Encoder (ConvNeXt-Small):
+    Frozen    (stem+stage0+stage1+2): 33,982,560 params
+    Trainable (stage3):      15,472,128 params
+
+  Full GSMIL:
+    Total     : 74,594,022 params
+    Trainable : 40,611,462 params (54.4%)
+    Frozen    : 33,982,560 params
+
+  Head shapes:
+    head_T     : Linear(768, 1) → scalar BCE logit
+    head_stage : Linear(768, 4) → 4-class CE logits
+/home/mht/miniconda3/envs/dl_proj/lib/python3.12/multiprocessing/popen_fork.py:66: DeprecationWarning: This process (pid=1988259) is multi-threaded, use of fork() may lead to deadlocks in the child.
+  self.pid = os.fork()
+{
+  "n": 14,
+  "accuracy": 0.7143,
+  "f1_stageII_positive": 0.8333,
+  "precision_stageII_positive": 0.7692,
+  "recall_stageII_positive": 0.9091,
+  "confusion_matrix_labels": [
+    "Stage I",
+    "Stage II"
+  ],
+  "confusion_matrix": [
+    [
+      0,
+      3
+    ],
+    [
+      1,
+      10
+    ]
+  ],
+  "auc_stageII_positive": 0.7273,
+  "fold": 1,
+  "interpretation": "N0M0 subset: T1/T2 = Stage I, T3/T4 = Stage II"
+}
+
+===== Fold 2/5: N0M0 held-out subset inference =====
+TCGAREADDataset: 15 patients | augment=False | MAX_PATCHES=2000
+  T_label  dist : {0: 5, 1: 10}  (0=Early, 1=Advanced)
+  Stage    dist : {0: 5, 1: 10}  (0=I,1=II,2=III,3=IV)
+  NCT weights loaded | missing=2 unexpected=0
+
+  Encoder (ConvNeXt-Small):
+    Frozen    (stem+stage0+stage1+2): 33,982,560 params
+    Trainable (stage3):      15,472,128 params
+
+  Full GSMIL:
+    Total     : 74,594,022 params
+    Trainable : 40,611,462 params (54.4%)
+    Frozen    : 33,982,560 params
+
+  Head shapes:
+    head_T     : Linear(768, 1) → scalar BCE logit
+    head_stage : Linear(768, 4) → 4-class CE logits
+/home/mht/miniconda3/envs/dl_proj/lib/python3.12/multiprocessing/popen_fork.py:66: DeprecationWarning: This process (pid=1988259) is multi-threaded, use of fork() may lead to deadlocks in the child.
+  self.pid = os.fork()
+{
+  "n": 15,
+  "accuracy": 0.7333,
+  "f1_stageII_positive": 0.8,
+  "precision_stageII_positive": 0.8,
+  "recall_stageII_positive": 0.8,
+  "confusion_matrix_labels": [
+    "Stage I",
+    "Stage II"
+  ],
+  "confusion_matrix": [
+    [
+      3,
+      2
+    ],
+    [
+      2,
+      8
+    ]
+  ],
+  "auc_stageII_positive": 0.82,
+  "fold": 2,
+  "interpretation": "N0M0 subset: T1/T2 = Stage I, T3/T4 = Stage II"
+}
+
+===== Fold 3/5: N0M0 held-out subset inference =====
+TCGAREADDataset: 13 patients | augment=False | MAX_PATCHES=2000
+  T_label  dist : {0: 6, 1: 7}  (0=Early, 1=Advanced)
+  Stage    dist : {0: 6, 1: 7}  (0=I,1=II,2=III,3=IV)
+  NCT weights loaded | missing=2 unexpected=0
+
+  Encoder (ConvNeXt-Small):
+    Frozen    (stem+stage0+stage1+2): 33,982,560 params
+    Trainable (stage3):      15,472,128 params
+
+  Full GSMIL:
+    Total     : 74,594,022 params
+    Trainable : 40,611,462 params (54.4%)
+    Frozen    : 33,982,560 params
+
+  Head shapes:
+    head_T     : Linear(768, 1) → scalar BCE logit
+    head_stage : Linear(768, 4) → 4-class CE logits
+/home/mht/miniconda3/envs/dl_proj/lib/python3.12/multiprocessing/popen_fork.py:66: DeprecationWarning: This process (pid=1988259) is multi-threaded, use of fork() may lead to deadlocks in the child.
+  self.pid = os.fork()
+{
+  "n": 13,
+  "accuracy": 0.6923,
+  "f1_stageII_positive": 0.6667,
+  "precision_stageII_positive": 0.8,
+  "recall_stageII_positive": 0.5714,
+  "confusion_matrix_labels": [
+    "Stage I",
+    "Stage II"
+  ],
+  "confusion_matrix": [
+    [
+      5,
+      1
+    ],
+    [
+      3,
+      4
+    ]
+  ],
+  "auc_stageII_positive": 0.619,
+  "fold": 3,
+  "interpretation": "N0M0 subset: T1/T2 = Stage I, T3/T4 = Stage II"
+}
+
+===== Fold 4/5: N0M0 held-out subset inference =====
+TCGAREADDataset: 15 patients | augment=False | MAX_PATCHES=2000
+  T_label  dist : {0: 5, 1: 10}  (0=Early, 1=Advanced)
+  Stage    dist : {0: 5, 1: 10}  (0=I,1=II,2=III,3=IV)
+  NCT weights loaded | missing=2 unexpected=0
+
+  Encoder (ConvNeXt-Small):
+    Frozen    (stem+stage0+stage1+2): 33,982,560 params
+    Trainable (stage3):      15,472,128 params
+
+  Full GSMIL:
+    Total     : 74,594,022 params
+    Trainable : 40,611,462 params (54.4%)
+    Frozen    : 33,982,560 params
+
+  Head shapes:
+    head_T     : Linear(768, 1) → scalar BCE logit
+    head_stage : Linear(768, 4) → 4-class CE logits
+/home/mht/miniconda3/envs/dl_proj/lib/python3.12/multiprocessing/popen_fork.py:66: DeprecationWarning: This process (pid=1988259) is multi-threaded, use of fork() may lead to deadlocks in the child.
+  self.pid = os.fork()
+{
+  "n": 15,
+  "accuracy": 0.5333,
+  "f1_stageII_positive": 0.5333,
+  "precision_stageII_positive": 0.8,
+  "recall_stageII_positive": 0.4,
+  "confusion_matrix_labels": [
+    "Stage I",
+    "Stage II"
+  ],
+  "confusion_matrix": [
+    [
+      4,
+      1
+    ],
+    [
+      6,
+      4
+    ]
+  ],
+  "auc_stageII_positive": 0.86,
+  "fold": 4,
+  "interpretation": "N0M0 subset: T1/T2 = Stage I, T3/T4 = Stage II"
+}
+
+===== Fold 5/5: N0M0 held-out subset inference =====
+TCGAREADDataset: 12 patients | augment=False | MAX_PATCHES=2000
+  T_label  dist : {0: 6, 1: 6}  (0=Early, 1=Advanced)
+  Stage    dist : {0: 6, 1: 6}  (0=I,1=II,2=III,3=IV)
+  NCT weights loaded | missing=2 unexpected=0
+
+  Encoder (ConvNeXt-Small):
+    Frozen    (stem+stage0+stage1+2): 33,982,560 params
+    Trainable (stage3):      15,472,128 params
+
+  Full GSMIL:
+    Total     : 74,594,022 params
+    Trainable : 40,611,462 params (54.4%)
+    Frozen    : 33,982,560 params
+
+  Head shapes:
+    head_T     : Linear(768, 1) → scalar BCE logit
+    head_stage : Linear(768, 4) → 4-class CE logits
+/home/mht/miniconda3/envs/dl_proj/lib/python3.12/multiprocessing/popen_fork.py:66: DeprecationWarning: This process (pid=1988259) is multi-threaded, use of fork() may lead to deadlocks in the child.
+  self.pid = os.fork()
+{
+  "n": 12,
+  "accuracy": 0.5833,
+  "f1_stageII_positive": 0.7059,
+  "precision_stageII_positive": 0.5455,
+  "recall_stageII_positive": 1.0,
+  "confusion_matrix_labels": [
+    "Stage I",
+    "Stage II"
+  ],
+  "confusion_matrix": [
+    [
+      1,
+      5
+    ],
+    [
+      0,
+      6
+    ]
+  ],
+  "auc_stageII_positive": 0.8611,
+  "fold": 5,
+  "interpretation": "N0M0 subset: T1/T2 = Stage I, T3/T4 = Stage II"
+}
+
+N0M0 subset inference complete.
+Output folder: /home/mht/DL PROJECT/New/results/n0m0_stage12_from_T
+
+Overall metrics:
+{
+  "n": 69,
+  "accuracy": 0.6522,
+  "f1_stageII_positive": 0.7273,
+  "precision_stageII_positive": 0.7273,
+  "recall_stageII_positive": 0.7273,
+  "confusion_matrix_labels": [
+    "Stage I",
+    "Stage II"
+  ],
+  "confusion_matrix": [
+    [
+      13,
+      12
+    ],
+    [
+      12,
+      32
+    ]
+  ],
+  "auc_stageII_positive": 0.6923,
+  "interpretation": "Aggregated held-out N0M0 subset: T1/T2 = Stage I, T3/T4 = Stage II"
+}
+
+Interpretation:
+0 = T1/T2 = localized Stage I only because N0 and M0 are fixed
+1 = T3/T4 = localized Stage II only because N0 and M0 are fixed
+
+Important: this is not a separately trained Stage I vs Stage II model;
+it is the trained T classifier evaluated on the N0M0 held-out subset.
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   Fold 5 | Epoch 014 | Task: T | loss=0.7156 acc=0.7857 auc=0.8299 f1=0.8750 precision=0.7778 recall=1.0000
+  ✓ Best AUC=0.8299 ep=14 → gsmil_T_fold5_best.pth
+  Fold 5 | Epoch 015 | Task: T | loss=0.7354 acc=0.7857 auc=0.8299 f1=0.8750 precision=0.7778 recall=1.0000
+  Fold 5 | Epoch 016 | Task: T | loss=0.9809 acc=0.7857 auc=0.8095 f1=0.8696 precision=0.8000 recall=0.9524
+  Fold 5 | Epoch 017 | Task: T | loss=0.9325 acc=0.7857 auc=0.8299 f1=0.8750 precision=0.7778 recall=1.0000
+  Fold 5 | Epoch 018 | Task: T | loss=0.8325 acc=0.7857 auc=0.8299 f1=0.8750 precision=0.7778 recall=1.0000
+  Fold 5 | Epoch 019 | Task: T | loss=0.8063 acc=0.7857 auc=0.8163 f1=0.8750 precision=0.7778 recall=1.0000
+  Fold 5 | Epoch 020 | Task: T | loss=0.6604 acc=0.7857 auc=0.8231 f1=0.8750 precision=0.7778 recall=1.0000
+  Fold 5 | Epoch 021 | Task: T | loss=0.8372 acc=0.7857 auc=0.8367 f1=0.8750 precision=0.7778 recall=1.0000
+  ✓ Best AUC=0.8367 ep=21 → gsmil_T_fold5_best.pth
+  Fold 5 | Epoch 022 | Task: T | loss=0.6877 acc=0.7857 auc=0.7823 f1=0.8696 precision=0.8000 recall=0.9524
+  Fold 5 | Epoch 023 | Task: T | loss=0.9046 acc=0.7857 auc=0.8027 f1=0.8750 precision=0.7778 recall=1.0000
+  Fold 5 | Epoch 024 | Task: T | loss=0.5842 acc=0.7857 auc=0.8095 f1=0.8750 precision=0.7778 recall=1.0000
+  Fold 5 | Epoch 025 | Task: T | loss=0.8742 acc=0.7857 auc=0.7959 f1=0.8750 precision=0.7778 recall=1.0000
+  Fold 5 | Epoch 026 | Task: T | loss=0.7590 acc=0.7857 auc=0.7789 f1=0.8750 precision=0.7778 recall=1.0000
+  Fold 5 | Epoch 027 | Task: T | loss=0.7619 acc=0.7857 auc=0.7517 f1=0.8750 precision=0.7778 recall=1.0000
+  Fold 5 | Epoch 028 | Task: T | loss=0.6754 acc=0.7857 auc=0.7619 f1=0.8750 precision=0.7778 recall=1.0000
+  Fold 5 | Epoch 029 | Task: T | loss=0.7694 acc=0.7857 auc=0.6871 f1=0.8750 precision=0.7778 recall=1.0000
+  Fold 5 | Epoch 030 | Task: T | loss=0.7714 acc=0.7857 auc=0.6973 f1=0.8750 precision=0.7778 recall=1.0000
+  Fold 5 | Epoch 031 | Task: T | loss=0.7303 acc=0.7857 auc=0.6905 f1=0.8750 precision=0.7778 recall=1.0000
+
+  Early stop at epoch 31 (AUC flat for 10 epochs)
+
+  Fold 5 done — best AUC=0.8367 @ epoch 21
+
+═════════════════════════════════════════════════════════════════
+  CROSS-FOLD SUMMARY — Task: T
+─────────────────────────────────────────────────────────────────
+  accuracy    : 0.6805 ± 0.1323
+  auc         : 0.7818 ± 0.0500
+  f1          : 0.7655 ± 0.1373
+  precision   : 0.8348 ± 0.0679
+  recall      : 0.7454 ± 0.2201
+
+  Results saved → /home/mht/DL PROJECT/New/results/run_T
+═════════════════════════════════════════════════════════════════
+
+
+═════════════════════════════════════════════════════════════════
+  TRAINING — Task: Stage  (4-class CE)
+  Monitor=macro-F1  Folds=5  Epochs=50  Patience=10  AccumSteps=4
+  base_lr=1.0e-04  weight_decay=0.05
+═════════════════════════════════════════════════════════════════
+
+
+─────────────────────────────────────────────────────────────────
+  FOLD 1/5  |  train=112  val=29
+  Train dist : {0: 21, 1: 36, 2: 37, 3: 18}
+  Val   dist : {0: 6, 1: 9, 2: 10, 3: 4}
+TCGAREADDataset: 112 patients | augment=True | MAX_PATCHES=2000
+  T_label  dist : {0: 24, 1: 88}  (0=Early, 1=Advanced)
+  Stage    dist : {0: 21, 1: 36, 2: 37, 3: 18}  (0=I,1=II,2=III,3=IV)
+TCGAREADDataset: 29 patients | augment=False | MAX_PATCHES=2000
+  T_label  dist : {0: 8, 1: 21}  (0=Early, 1=Advanced)
+  Stage    dist : {0: 6, 1: 9, 2: 10, 3: 4}  (0=I,1=II,2=III,3=IV)
+  NCT weights loaded | missing=2 unexpected=0
+
+  Encoder (ConvNeXt-Small):
+    Frozen    (stem+stage0+stage1+2): 33,982,560 params
+    Trainable (stage3):      15,472,128 params
+
+  Full GSMIL:
+    Total     : 74,594,022 params
+    Trainable : 40,611,462 params (54.4%)
+    Frozen    : 33,982,560 params
+
+  Head shapes:
+    head_T     : Linear(768, 1) → scalar BCE logit
+    head_stage : Linear(768, 4) → 4-class CE logits
+
+  Optimizer param groups:
+    stage3 : lr=5.00e-05
+    graph  : lr=1.00e-04
+    Total in optimizer: 40,609,926 params
+  Stage CrossEntropyLoss | counts=[21.0, 36.0, 37.0, 18.0] weights=[1.2057, 0.7033, 0.6843, 1.4067]
+/home/mht/miniconda3/envs/dl_proj/lib/python3.12/multiprocessing/popen_fork.py:66: DeprecationWarning: This process (pid=562923) is multi-threaded, use of fork() may lead to deadlocks in the child.
+  self.pid = os.fork()
+  Fold 1 | Epoch 001 | Task: Stage | loss=1.4870 acc=0.3448 auc=0.4872 f1=0.1282 precision=0.0862 recall=0.2500
+  ✓ Best macro-F1=0.1282 ep=1 → gsmil_Stage_fold1_best.pth
+  Fold 1 | Epoch 002 | Task: Stage | loss=1.4755 acc=0.3448 auc=0.3994 f1=0.2011 precision=0.1654 recall=0.2583
+  ✓ Best macro-F1=0.2011 ep=2 → gsmil_Stage_fold1_best.pth
+  Fold 1 | Epoch 003 | Task: Stage | loss=1.4707 acc=0.2414 auc=0.4039 f1=0.1574 precision=0.1414 recall=0.2417
+  Fold 1 | Epoch 004 | Task: Stage | loss=1.5143 acc=0.1379 auc=0.4206 f1=0.0800 precision=0.0625 recall=0.1111
+  Fold 1 | Epoch 005 | Task: Stage | loss=1.5115 acc=0.3448 auc=0.4225 f1=0.1875 precision=0.1623 recall=0.2556
+  Fold 1 | Epoch 006 | Task: Stage | loss=1.4623 acc=0.2759 auc=0.4462 f1=0.1608 precision=0.1322 recall=0.2056
+  Fold 1 | Epoch 007 | Task: Stage | loss=1.4124 acc=0.2414 auc=0.4881 f1=0.1487 precision=0.1458 recall=0.1889
+  Fold 1 | Epoch 008 | Task: Stage | loss=1.4487 acc=0.2759 auc=0.4649 f1=0.1571 precision=0.1288 recall=0.2056
+  Fold 1 | Epoch 009 | Task: Stage | loss=1.4349 acc=0.3448 auc=0.4488 f1=0.2070 precision=0.1714 recall=0.2611
+  ✓ Best macro-F1=0.2070 ep=9 → gsmil_Stage_fold1_best.pth
+  Fold 1 | Epoch 010 | Task: Stage | loss=1.3721 acc=0.3448 auc=0.4815 f1=0.2098 precision=0.1777 recall=0.2639
+  ✓ Best macro-F1=0.2098 ep=10 → gsmil_Stage_fold1_best.pth
+  Fold 1 | Epoch 011 | Task: Stage | loss=1.4339 acc=0.2759 auc=0.4896 f1=0.1667 precision=0.1714 recall=0.2167
+  Fold 1 | Epoch 012 | Task: Stage | loss=1.3394 acc=0.3448 auc=0.4988 f1=0.2529 precision=0.2869 recall=0.2750
+  ✓ Best macro-F1=0.2529 ep=12 → gsmil_Stage_fold1_best.pth
+  Fold 1 | Epoch 013 | Task: Stage | loss=1.4282 acc=0.2759 auc=0.4764 f1=0.2724 precision=0.4963 recall=0.2611
+  ✓ Best macro-F1=0.2724 ep=13 → gsmil_Stage_fold1_best.pth
+  Fold 1 | Epoch 014 | Task: Stage | loss=1.3994 acc=0.3448 auc=0.5055 f1=0.2940 precision=0.2842 recall=0.3111
+  ✓ Best macro-F1=0.2940 ep=14 → gsmil_Stage_fold1_best.pth
+  Fold 1 | Epoch 015 | Task: Stage | loss=1.4037 acc=0.3793 auc=0.5554 f1=0.3293 precision=0.3368 recall=0.3306
+  ✓ Best macro-F1=0.3293 ep=15 → gsmil_Stage_fold1_best.pth
+  Fold 1 | Epoch 016 | Task: Stage | loss=1.2924 acc=0.3103 auc=0.5578 f1=0.2928 precision=0.3148 recall=0.2833
+  Fold 1 | Epoch 017 | Task: Stage | loss=1.3687 acc=0.3448 auc=0.5752 f1=0.3039 precision=0.3000 recall=0.3083
+  Fold 1 | Epoch 018 | Task: Stage | loss=1.2894 acc=0.3103 auc=0.5476 f1=0.2415 precision=0.4250 recall=0.2583
+  Fold 1 | Epoch 019 | Task: Stage | loss=1.2680 acc=0.3448 auc=0.5736 f1=0.2614 precision=0.2472 recall=0.3000
+  Fold 1 | Epoch 020 | Task: Stage | loss=1.3196 acc=0.3103 auc=0.6077 f1=0.2773 precision=0.2905 recall=0.2861
+  Fold 1 | Epoch 021 | Task: Stage | loss=1.2732 acc=0.3448 auc=0.5992 f1=0.2989 precision=0.3115 recall=0.3139
+  Fold 1 | Epoch 022 | Task: Stage | loss=1.2103 acc=0.3448 auc=0.6033 f1=0.2855 precision=0.2768 recall=0.3194
